@@ -1,0 +1,62 @@
+<!-- Header -->
+<header>
+    <div class="header-left">   
+        <div class="logo">
+            <a href="#"><img style="width: 102px; height: 44px;" src="/img/logo/logo-tingtong.png"
+                    alt="TingTong"></a>
+        </div>
+
+        <nav>
+            <ul class="nav-links">
+                <li class="nav-link"><a href="#">Giới thiệu</a></li>
+                <li class="nav-link"><a href="#news-container">Tin tức & sự kiện</a></li>
+                <li class="nav-link"><a href="#">Hợp tác</a></li>
+                <li class="nav-link"><a href="https://tingtong.vn/lien-he/">Liên hệ</a></li>
+                <li class="nav-link"><a href="#">Tuyển dụng</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <div class="header-right">
+        <div class="search-box">
+            <input type="search" name="search" id="search" placeholder="Nơi bạn muốn ở">
+
+            <button type="submit" class="search-btn">
+                <i class="search-icon fa-solid fa-magnifying-glass"></i>
+        </div>
+
+        <div class="nation-options">
+            <ul>
+                <li>VN
+                    <i class="fa-solid fa-chevron-down"></i>
+                    <ul class="nation-list">
+                        <li style="border-bottom: 0.3px solid #ddd;"><a href="#">VN</a></li>
+                        <li><a href="#">EN</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+
+        <div class="contact-btn"><a style="color: #fff;" href="https://tingtong.vn/lien-he/">Liên hệ</a></div>
+
+        {{#if user}}
+            <!-- User đã đăng nhập -->
+            <div class="user-info" style="display: flex; align-items: center; gap: 10px; color: #000072; font-weight: 500;">
+                <span>Xin chào, {{user.name}}</span>
+                <form action="/login/logout" method="POST" style="display: inline;">
+                    <button type="submit" class="logout-btn" style="background: #e74c3c; color: white; border: none; padding: 8px 16px; border-radius: 20px; cursor: pointer; font-size: 14px; transition: background 0.3s ease;">
+                        Đăng xuất
+                    </button>
+                </form>
+            </div>
+        {{else}}
+            <!-- User chưa đăng nhập -->
+            <div class="login-btn"><a style="color: #fff;" href="/login">Đăng nhập</a></div>
+        {{/if}}
+
+        <!-- Sidebar Toggle Button -->
+        <button class="sidebar-toggle" id="sidebarShow">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+    </div>
+</header>
